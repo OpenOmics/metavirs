@@ -284,6 +284,7 @@ rule trim:
     # envmodules: config['tools']['cutadapt']
     container: config['images']['metavirs']
     shell: """
+    export PIGZ='-p 2'  # limit pigz to 2 threads for compression
     cutadapt -j {threads} {params.pair_filter_option} \\
         --nextseq-trim=2 \\
         --trim-n \\
